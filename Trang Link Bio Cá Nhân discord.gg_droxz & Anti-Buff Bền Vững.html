@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <!-- Thiết lập mã hóa ký tự và khung nhìn chuẩn cho thiết bị di động & máy tính -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hris — discord.gg/droxz</title>
+
+    <!-- Nạp Tailwind CSS qua CDN để xây dựng giao diện responsive nhanh chóng -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Nạp bộ biểu tượng Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Nạp phông chữ Inter và JetBrains Mono từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Cấu hình Tailwind cho chế độ tối và font chữ mặc định
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Biến CSS tùy chỉnh cho màu phát sáng, độ mờ kính và độ trong suốt */
+        :root {
+            --glow-color: #ffffff;
+            --card-blur: 22px;
+            --card-opacity: 0.58;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #060609;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Tùy chỉnh thanh cuộn tinh gọn */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #09090d; }
+        ::-webkit-scrollbar-thumb { background: #262633; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3d3d52; }
+
+        /* Nền chuyển màu mặc định phong cách kính tối hiện đại */
+        .default-droxz-bg {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(52, 32, 135, 0.58) 0%, transparent 48%),
+                radial-gradient(circle at 64% 14%, rgba(168, 112, 30, 0.36) 0%, transparent 45%),
+                radial-gradient(circle at 82% 78%, rgba(28, 22, 88, 0.62) 0%, transparent 55%),
+                linear-gradient(135deg, #06060b 0%, #0b0a17 50%, #050508 100%);
+        }
+
+        /* Thẻ hồ sơ kính mờ (Dark Glassmorphism) */
+        .droxz-card {
+            background: rgba(14, 14, 20, var(--card-opacity));
+            backdrop-filter: blur(var(--card-blur));
+            -webkit-backdrop-filter: blur(var(--card-blur));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                0 28px 65px -15px rgba(0, 0, 0, 0.88),
+                0 0 35px -12px color-mix(in srgb, var(--glow-color) 18%, transparent),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+        }
+
+        /* Thẻ trạng thái phụ bên trong hồ sơ */
+        .droxz-subcard {
+            background: rgba(255, 255, 255, 0.032);
+            border: 1px solid rgba(255, 255, 255, 0.075);
+            transition: all 0.2s ease;
+        }
+        .droxz-subcard:hover {
+            background: rgba(255, 255, 255, 0.065);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        /* Hiệu ứng phát sáng chữ và biểu tượng */
+        .text-glow {
+            text-shadow:
+                0 0 12px color-mix(in srgb, var(--glow-color) 70%, transparent),
+                0 0 28px color-mix(in srgb, var(--glow-color) 35%, transparent);
+        }
+
+        .icon-glow {
+            filter: drop-shadow(0 0 8px color-mix(in srgb, var(--glow-color) 48%, transparent));
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+        }
+        .icon-glow:hover {
+            transform: translateY(-3px) scale(1.13);
+            filter: drop-shadow(0 0 15px color-mix(in srgb, var(--glow-color) 90%, transparent));
+        }
+
+        /* Con trỏ nhấp nháy cho hiệu ứng gõ chữ */
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 0.95s infinite;
+            margin-left: 2px;
+            opacity: 0.85;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Hiệu ứng chữ lấp lánh chuyển màu */
+        .sparkle-text {
+            background: linear-gradient(90deg, #ffffff 0%, var(--glow-color) 50%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Hiệu ứng nảy khi bấm thả/hủy tim */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop {
+            animation: heartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Màn hình chờ click to enter */
+        #enter-overlay {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            background: rgba(4, 4, 7, 0.9);
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+        #enter-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Ô nhập liệu trong Bảng điều khiển */
+        .dash-input {
+            background: #13131b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 13px;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            user-select: text;
+        }
+        .dash-input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+
+    <!-- Lớp nền ảnh / video / gradient mặc định -->
+    <div id="bg-layer" class="fixed inset-0 default-droxz-bg bg-cover bg-center z-0 transition-all duration-700"></div>
+    <video id="bg-video" class="fixed inset-0 w-full h-full object-cover z-0 hidden" loop muted playsinline></video>
+    <div class="fixed inset-0 bg-black/30 pointer-events-none z-0"></div>
+
+    <!-- Canvas vẽ hiệu ứng hạt rơi và vệt chuột -->
+    <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+    <!-- Trình phát nhạc nền -->
+    <audio id="bg-audio" loop preload="auto" crossorigin="anonymous"></audio>
+
+    <!-- Màn hình chào toàn màn hình -->
+    <div id="enter-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center cursor-pointer px-4">
+        <div class="text-center space-y-3">
+            <p class="text-white/95 text-xl sm:text-2xl font-medium tracking-wider text-glow animate-pulse">
+                click to enter...
+            </p>
+            <div class="flex items-center justify-center gap-2 text-[11px] text-white/45 font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>discord.gg/droxz • Persistent Anti-Buff Shield</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bộ điều khiển âm lượng ở góc trên bên trái -->
+    <div class="fixed top-4 left-4 z-40 flex items-center gap-2 bg-black/50 backdrop-blur-md border border-white/10 hover:border-white/25 rounded-full px-3 py-1.5 transition group">
+        <button id="audio-toggle-btn" onclick="toggleAudio()" title="Bật / Tắt nhạc nền"
+            class="text-white/85 hover:text-white flex items-center justify-center cursor-pointer">
+            <i data-lucide="volume-2" id="audio-icon" class="w-4 h-4"></i>
+        </button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5"
+            oninput="changeVolume(this.value)"
+            class="w-16 sm:w-20 accent-white h-1 bg-white/20 rounded-lg cursor-pointer opacity-80 group-hover:opacity-100 transition">
+    </div>
+
+    <!-- Cụm nút trạng thái Anti-Buff & mở Bảng điều khiển ở góc trên bên phải -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2.5">
+        <button onclick="requestAdminAccess('antibuff')" title="Trạng thái Anti-Buff & Lưu trữ bền vững"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 hover:border-white/25 text-xs font-mono transition cursor-pointer">
+            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="cloud-label" class="text-white/80 hidden sm:inline">Vault Protected</span>
+        </button>
+
+        <button onclick="requestAdminAccess('profile')" title="Mở Bảng điều khiển (Dashboard)"
+            class="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md border border-white/10 hover:border-purple-400/60 flex items-center justify-center text-white/85 hover:text-purple-300 transition cursor-pointer shadow-lg">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- Khu vực hiển thị thông báo Toast -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-full max-w-md px-4"></div>
+
+    <!-- ===================================================================== -->
+    <!-- THẺ HỒ SƠ CHÍNH (DARK GLASSMORPHISM - DISCORD.GG/DROXZ)               -->
+    <!-- ===================================================================== -->
+    <main class="relative z-20 w-full max-w-[565px] px-4 py-8">
+        <div id="profile-card" class="droxz-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+
+            <!-- Hàng trên: Ảnh đại diện + Tên + Huy hiệu + Tiểu sử -->
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+                <!-- Ảnh đại diện tròn phong cách vẽ tay Dev 2D có viền phát sáng -->
+                <div class="relative shrink-0">
+                    <div id="avatar-ring" class="w-20 h-20 sm:w-22 sm:h-22 rounded-full p-[2.5px] shadow-xl"
+                        style="background: linear-gradient(135deg, var(--glow-color), rgba(139,92,246,0.55));">
+                        <div id="display-avatar-wrap" class="w-full h-full rounded-full overflow-hidden bg-[#12121a] flex items-center justify-center">
+                            <img id="display-avatar" src="" alt="Avatar"
+                                class="w-full h-full object-cover rounded-full bg-[#12121a]">
+                        </div>
+                    </div>
+                    <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-[#23a55a] border-[3px] border-[#0e0e14]" title="Online"></span>
+                </div>
+
+                <!-- Tên người dùng, huy hiệu và dòng bio -->
+                <div class="flex-1 min-w-0 pt-0.5">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <h1 id="display-name" class="text-2xl sm:text-[26px] font-bold tracking-tight text-white text-glow">
+                            hris
+                        </h1>
+                        <div id="display-badges" class="flex items-center gap-1.5 bg-white/[0.05] border border-white/[0.08] px-2.5 py-0.5 rounded-full">
+                            <!-- Huy hiệu được cập nhật tự động -->
+                        </div>
+                    </div>
+
+                    <p id="display-bio" class="mt-1.5 text-sm text-white/80 font-normal leading-relaxed min-h-[22px]">
+                        discord.gg/droxz
+                    </p>
+
+                    <div class="mt-2 flex items-center justify-center sm:justify-start gap-1.5 text-xs text-white/45">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span id="display-location">Vietnam • Private Bio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khu vực giữa: 2 thẻ trạng thái nổi bật (Cá nhân/Discord & Cộng đồng discord.gg/droxz) -->
+            <div id="featured-cards-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Thẻ 1: Trạng thái cá nhân / Discord -->
+                <div class="droxz-subcard rounded-xl p-3 flex items-center gap-3">
+                    <div class="relative shrink-0">
+                        <img id="discord-avatar" src="" alt="Presence"
+                            class="w-11 h-11 rounded-full object-cover bg-[#5865F2]">
+                        <span id="discord-dot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-[#12121a]"></span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span id="discord-username" class="text-sm font-semibold text-white truncate">popaperc</span>
+                            <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono">DEV</span>
+                        </div>
+                        <p id="discord-status" class="text-xs text-white/55 truncate mt-0.5">currently doing nothing</p>
+                    </div>
+                </div>
+
+                <!-- Thẻ 2: Cộng đồng / Server discord.gg/droxz -->
+                <div class="droxz-subcard rounded-xl p-3 flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-600/30 to-indigo-900/40 border border-white/10 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-purple-300"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="server-name" class="text-sm font-semibold text-white truncate">discord.gg/droxz</p>
+                            <div class="flex items-center gap-2.5 text-[11px] text-white/55 mt-0.5">
+                                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="server-online">53,700</span></span>
+                                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white/40"></span><span id="server-members">153,900</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a id="server-join-btn" href="https://discord.gg/droxz" target="_blank" rel="noopener noreferrer"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition shrink-0">
+                        Join
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hàng biểu tượng mạng xã hội -->
+            <div id="social-links-container" class="mt-6 flex flex-wrap items-center justify-center gap-4 py-1">
+                <!-- Các biểu tượng được hiển thị tự động -->
+            </div>
+
+            <!-- Thanh chỉ số dưới cùng: Lượt xem + Nút thả/hủy tim + Trạng thái Anti-Buff -->
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs text-white/65">
+                <div class="flex items-center gap-3.5">
+                    <!-- Tổng lượt xem -->
+                    <div class="flex items-center gap-1.5 group cursor-default" title="Tổng lượt xem (Số gốc tùy chỉnh + Lượt thật hợp lệ, lưu bền vững không bao giờ mất khi tải lại/reset link)">
+                        <i data-lucide="eye" class="w-4 h-4 text-white/80 group-hover:text-white transition"></i>
+                        <span id="view-count-display" class="font-mono font-semibold text-white/95 text-[13px]">23,762</span>
+                    </div>
+
+                    <!-- Nút thả tim / hủy tim (Toggle +1 / -1) -->
+                    <button id="like-btn" onclick="handleHeartClick()" title="Thả tim hoặc bấm lại để hủy tim (Anti-Buff bảo vệ từng IP & Thiết bị)"
+                        class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.08] hover:border-rose-500/35 transition cursor-pointer group">
+                        <i data-lucide="heart" id="heart-icon" class="w-3.5 h-3.5 text-white/80 group-hover:text-rose-400 transition"></i>
+                        <span id="like-count-display" class="font-mono font-semibold text-white/95 text-[13px]">1,420</span>
+                    </button>
+                </div>
+
+                <!-- Thông tin xác thực IP & Fingerprint của khách truy cập -->
+                <div onclick="requestAdminAccess('antibuff')" title="Nhấn để mở quản lý Anti-Buff (Yêu cầu mật khẩu)"
+                    class="flex items-center gap-1.5 text-[11px] font-mono text-white/45 hover:text-white/85 cursor-pointer transition">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span id="visitor-ip-short">Verifying...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- HỘP THOẠI NHẬP MẬT KHẨU QUẢN TRỊ (@1804dinh#quy)                     -->
+    <!-- ===================================================================== -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-[#111117] border border-white/10 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-semibold text-base text-white">Xác thực chủ sở hữu</h3>
+                </div>
+                <button onclick="closePinModal()" class="text-white/50 hover:text-white p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-white/60 leading-relaxed">
+                Nhập mật khẩu quản trị để mở khóa Bảng điều khiển tùy chỉnh Bio, View/Tim và hệ thống Anti-Buff.
+            </p>
+            <div class="relative">
+                <input type="password" id="pin-input" placeholder="Nhập mật khẩu..."
+                    onkeydown="if(event.key==='Enter') verifyPin()"
+                    class="dash-input pr-10 font-mono text-sm">
+                <button type="button" onclick="togglePasswordVisibility()"
+                    class="absolute inset-y-0 right-3 flex items-center text-white/50 hover:text-white cursor-pointer">
+                    <i data-lucide="eye" id="pw-eye-icon" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p id="pin-error" class="text-rose-400 text-xs hidden flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Mật khẩu không chính xác!
+            </p>
+            <button onclick="verifyPin()"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm transition cursor-pointer shadow-lg">
+                Mở Bảng Điều Khiển
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BẢNG ĐIỀU KHIỂN TÙY CHỈNH (ADMIN DASHBOARD)                         -->
+    <!-- ===================================================================== -->
+    <div id="dashboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-lg p-3 sm:p-5">
+        <div class="bg-[#0d0d13] border border-white/10 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+
+            <!-- Đầu bảng điều khiển -->
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-[#111119]">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg">
+                        <i data-lucide="sliders" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base text-white flex items-center gap-2">
+                            discord.gg/droxz Custom Studio
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">MULTI-VAULT PERSIST</span>
+                        </h2>
+                        <p class="text-xs text-white/50">Tùy chỉnh hồ sơ, Avatar vẽ tay Dev 2D, Custom View/Tim & Anti-Buff Proxy Guard</p>
+                    </div>
+                </div>
+                <button onclick="closeDashboard()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Thanh chuyển tab chức năng -->
+            <div class="flex border-b border-white/10 bg-[#101017] px-4 overflow-x-auto shrink-0">
+                <button onclick="switchTab('profile')" id="tab-btn-profile" class="dash-tab px-4 py-3 text-xs font-semibold border-b-2 border-purple-500 text-white whitespace-nowrap cursor-pointer">
+                    1. Hồ sơ & Giao diện
+                </button>
+                <button onclick="switchTab('cards')" id="tab-btn-cards" class="dash-tab px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-white/50 hover:text-white whitespace-nowrap cursor-pointer">
+                    2. Thẻ trạng thái
+                </button>
+                <button onclick="switchTab('socials')" id="tab-btn-socials" class="dash-tab px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-white/50 hover:text-white whitespace-nowrap cursor-pointer">
+                    3. Mạng xã hội (Custom URL)
+                </button>
+                <button onclick="switchTab('antibuff')" id="tab-btn-antibuff" class="dash-tab px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-white/50 hover:text-white whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    4. Custom View/Tim & Anti-Buff
+                </button>
+                <button onclick="switchTab('hosting')" id="tab-btn-hosting" class="dash-tab px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-white/50 hover:text-white whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="rocket" class="w-3.5 h-3.5 text-sky-400"></i>
+                    5. Hosting Free & Backup
+                </button>
+            </div>
+
+            <!-- Nội dung cuộn của từng tab -->
+            <div class="p-5 overflow-y-auto flex-1 space-y-6">
+
+                <!-- TAB 1: HỒ SƠ & GIAO DIỆN -->
+                <div id="tab-profile" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Tên hiển thị (Display Name)</label>
+                            <input type="text" id="cfg-name" class="dash-input" placeholder="hris">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Vị trí / Nhãn phụ</label>
+                            <input type="text" id="cfg-location" class="dash-input" placeholder="Vietnam • Private Bio">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2 space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Tiểu sử (Bio)</label>
+                            <input type="text" id="cfg-bio" class="dash-input" placeholder="discord.gg/droxz">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Hiệu ứng chữ Bio</label>
+                            <select id="cfg-bio-fx" class="dash-input">
+                                <option value="typewriter">Gõ chữ (Typewriter)</option>
+                                <option value="sparkle">Lấp lánh phát sáng (Sparkle)</option>
+                                <option value="static">Tĩnh (Static)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Đổi ảnh đại diện + Nút dùng Avatar vẽ tay Dev 2D -->
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-medium text-white/70">Ảnh đại diện (Avatar URL, tải ảnh hoặc Sketch Dev 2D)</label>
+                            <button type="button" onclick="applyHandDrawnDevAvatar()"
+                                class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition">
+                                <i data-lucide="pen-tool" class="w-3 h-3"></i> Dùng Avatar Dev vẽ tay 2D
+                            </button>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="cfg-avatar" class="dash-input flex-1" placeholder="https://... hoặc data:image/svg+xml...">
+                            <label class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white cursor-pointer flex items-center gap-1.5 shrink-0">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Tải ảnh
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cfg-avatar')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Huy hiệu -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-white/70">Huy hiệu hồ sơ (Badges)</label>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer text-xs">
+                                <input type="checkbox" value="verified" class="badge-chk accent-purple-500"> <span>Verified</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer text-xs">
+                                <input type="checkbox" value="premium" class="badge-chk accent-purple-500"> <span>Premium</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer text-xs">
+                                <input type="checkbox" value="dev" class="badge-chk accent-purple-500"> <span>Developer</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer text-xs">
+                                <input type="checkbox" value="staff" class="badge-chk accent-purple-500"> <span>Staff / Crown</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer text-xs">
+                                <input type="checkbox" value="booster" class="badge-chk accent-purple-500"> <span>Booster</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Ảnh nền / Video nền & Hiệu ứng hạt -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Ảnh nền hoặc Video MP4 URL (Để trống = Gradient tối)</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="cfg-bg-url" class="dash-input flex-1" placeholder="https://... (.jpg, .png, .mp4)">
+                                <label class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium cursor-pointer flex items-center shrink-0">
+                                    <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cfg-bg-url')">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Hiệu ứng hạt & Vệt chuột</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <select id="cfg-particles" class="dash-input">
+                                    <option value="snow">Tuyết rơi (Snow)</option>
+                                    <option value="meteor">Mưa sao băng (Meteor)</option>
+                                    <option value="stars">Hạt phát sáng (Glow)</option>
+                                    <option value="none">Tắt hạt</option>
+                                </select>
+                                <select id="cfg-cursor-trail" class="dash-input">
+                                    <option value="on">Vệt chuột: Bật</option>
+                                    <option value="off">Vệt chuột: Tắt</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Độ mờ kính, độ đậm, màu phát sáng & màn hình enter -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70 flex justify-between">
+                                <span>Độ mờ kính (Glass Blur)</span>
+                                <span id="blur-val-label" class="font-mono text-purple-300">22px</span>
+                            </label>
+                            <input type="range" id="cfg-blur" min="0" max="40" value="22"
+                                oninput="document.getElementById('blur-val-label').textContent = this.value + 'px'"
+                                class="w-full accent-purple-500 cursor-pointer">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70 flex justify-between">
+                                <span>Độ đậm thẻ (Opacity)</span>
+                                <span id="opacity-val-label" class="font-mono text-purple-300">58%</span>
+                            </label>
+                            <input type="range" id="cfg-opacity" min="15" max="95" value="58"
+                                oninput="document.getElementById('opacity-val-label').textContent = this.value + '%'"
+                                class="w-full accent-purple-500 cursor-pointer">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-white/70">Màu phát sáng chủ đạo</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="cfg-glow-color" value="#ffffff" class="h-9 w-14 rounded bg-transparent border border-white/15 cursor-pointer">
+                                <label class="flex items-center gap-1.5 text-xs text-white/80 cursor-pointer">
+                                    <input type="checkbox" id="cfg-enter-screen" class="accent-purple-500"> Click to enter
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhạc nền MP3 -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-medium text-white/70">Nhạc nền MP3 URL (hoặc chọn nhạc Chill có sẵn)</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="cfg-music-url" class="dash-input flex-1" placeholder="https://example.com/track.mp3">
+                            <select onchange="if(this.value) document.getElementById('cfg-music-url').value = this.value" class="dash-input sm:w-52">
+                                <option value="">-- Nhạc mẫu Chill --</option>
+                                <option value="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3">Lofi Night Study</option>
+                                <option value="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3">Ambient Dark Synth</option>
+                                <option value="https://cdn.pixabay.com/download/audio/2023/07/30/audio_e0908e8569.mp3">Midnight Rain Chill</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: THẺ TRẠNG THÁI -->
+                <div id="tab-cards" class="hidden space-y-4">
+                    <div class="flex items-center justify-between bg-white/[0.03] p-3.5 rounded-xl border border-white/10">
+                        <div>
+                            <h3 class="text-sm font-semibold text-white">Hiển thị 2 thẻ trạng thái nổi bật</h3>
+                            <p class="text-xs text-white/50">Bật/tắt khung trạng thái cá nhân và cộng đồng discord.gg/droxz</p>
+                        </div>
+                        <input type="checkbox" id="cfg-show-cards" class="w-4 h-4 accent-purple-500 cursor-pointer">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Cấu hình Thẻ 1 -->
+                        <div class="p-4 rounded-xl bg-[#13131b] border border-white/10 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Thẻ 1: Trạng thái cá nhân / Discord</h4>
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60">Tên hiển thị</label>
+                                <input type="text" id="cfg-dc-name" class="dash-input" placeholder="popaperc">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60">Dòng trạng thái</label>
+                                <input type="text" id="cfg-dc-status" class="dash-input" placeholder="currently doing nothing">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="space-y-1">
+                                    <label class="text-xs text-white/60">Trạng thái chấm</label>
+                                    <select id="cfg-dc-presence" class="dash-input">
+                                        <option value="dnd">Do Not Disturb (Đỏ)</option>
+                                        <option value="online">Online (Xanh lá)</option>
+                                        <option value="idle">Idle (Vàng)</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs text-white/60">Avatar URL</label>
+                                    <input type="text" id="cfg-dc-avatar" class="dash-input" placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cấu hình Thẻ 2 -->
+                        <div class="p-4 rounded-xl bg-[#13131b] border border-white/10 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Thẻ 2: Server / Cộng đồng discord.gg/droxz</h4>
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60">Tên Server / Cộng đồng</label>
+                                <input type="text" id="cfg-srv-name" class="dash-input" placeholder="discord.gg/droxz">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="space-y-1">
+                                    <label class="text-xs text-white/60">Số Online</label>
+                                    <input type="text" id="cfg-srv-online" class="dash-input" placeholder="53,700">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs text-white/60">Tổng thành viên</label>
+                                    <input type="text" id="cfg-srv-members" class="dash-input" placeholder="153,900">
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs text-white/60">Liên kết nút Join</label>
+                                <input type="text" id="cfg-srv-url" class="dash-input" placeholder="https://discord.gg/droxz">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: MẠNG XÃ HỘI & ADD CUSTOM URL SOCIAL -->
+                <div id="tab-socials" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white/[0.03] p-3.5 rounded-xl border border-white/10">
+                        <div>
+                            <h3 class="text-sm font-semibold text-white">Quản lý Mạng xã hội & Liên kết nhanh</h3>
+                            <p class="text-xs text-white/50">Bấm <b>Sửa</b> để đổi link/tên/icon ngay tại chỗ, bật/tắt hiển thị hoặc sắp xếp thứ tự</p>
+                        </div>
+                        <button onclick="openAddSocialModal()"
+                            class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-lg">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Add Custom URL Social
+                        </button>
+                    </div>
+
+                    <div id="dashboard-social-list" class="space-y-2.5">
+                        <!-- Danh sách mạng xã hội hiển thị tại đây -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: CUSTOM VIEW/TIM & ANTI-BUFF ENGINE -->
+                <div id="tab-antibuff" class="hidden space-y-5">
+
+                    <!-- Tùy chỉnh View gốc và Tim gốc -->
+                    <div class="bg-[#13131b] border border-white/10 rounded-xl p-4 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-white">1. Tùy chỉnh View & Tim (Lưu đa tầng — Không mất khi reload/reset link)</h3>
+                                <p class="text-xs text-white/55">Tổng hiển thị = [Số gốc bạn nhập] + [Lượt thật hợp lệ từ IP/Proxy & Thiết bị mới]. Dữ liệu được ghim xuyên suốt qua localStorage, window.name & URL checkpoint.</p>
+                            </div>
+                            <button onclick="resetRealLogs()" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 text-xs font-medium cursor-pointer">
+                                Xóa Audit Log (Giữ nguyên View/Tim)
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Khung View gốc -->
+                            <div class="p-3.5 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-semibold text-white/85 flex items-center gap-1.5">
+                                        <i data-lucide="eye" class="w-4 h-4 text-purple-400"></i> View gốc (Custom Base Views)
+                                    </label>
+                                    <span class="text-[11px] font-mono text-emerald-400">+<span id="stat-real-views">0</span> thật</span>
+                                </div>
+                                <input type="number" id="cfg-base-views" oninput="livePreviewCounters()" class="dash-input font-mono text-base font-bold" min="0">
+                                <p class="text-[11px] text-white/45 font-mono">
+                                    Tổng hiển thị: <span id="preview-total-views" class="text-white font-semibold">23,762</span>
+                                </p>
+                            </div>
+
+                            <!-- Khung Tim gốc -->
+                            <div class="p-3.5 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-semibold text-white/85 flex items-center gap-1.5">
+                                        <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i> Tim gốc (Custom Base Likes)
+                                    </label>
+                                    <span class="text-[11px] font-mono text-emerald-400">+<span id="stat-real-likes">0</span> thật</span>
+                                </div>
+                                <input type="number" id="cfg-base-likes" oninput="livePreviewCounters()" class="dash-input font-mono text-base font-bold" min="0">
+                                <p class="text-[11px] text-white/45 font-mono">
+                                    Tổng hiển thị: <span id="preview-total-likes" class="text-white font-semibold">1,420</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hệ thống Anti-Buff & Giả lập Proxy/Thiết bị -->
+                    <div class="bg-[#13131b] border border-emerald-500/25 rounded-xl p-4 space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
+                                    2. Hệ thống Anti-Buff Đa Lớp (Proxy/IP + Hardware Fingerprint)
+                                </h3>
+                                <p class="text-xs text-white/60 mt-1">
+                                    Chỉ cộng <b>+1 View</b> khi khách có <b>ĐỒNG THỜI IP/Proxy mới VÀ Device Fingerprint mới</b>. Chặn F5, tab ẩn danh hoặc đổi Proxy trên cùng một máy. Nút Tim hỗ trợ thả và hủy tim tự do.
+                                </p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono shrink-0">
+                                STRICT GUARD
+                            </span>
+                        </div>
+
+                        <!-- Thông tin phiên hiện tại -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+                            <div class="p-2.5 rounded-lg bg-black/50 border border-white/10">
+                                <span class="text-white/40 block text-[10px]">PUBLIC IP / PROXY</span>
+                                <span id="telemetry-ip" class="text-emerald-300 font-semibold">Đang dò...</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-black/50 border border-white/10">
+                                <span class="text-white/40 block text-[10px]">DEVICE FINGERPRINT</span>
+                                <span id="telemetry-fp" class="text-purple-300 font-semibold">Đang tạo...</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-black/50 border border-white/10">
+                                <span class="text-white/40 block text-[10px]">TRẠNG THÁI PHIÊN</span>
+                                <span id="telemetry-status" class="text-amber-300 font-semibold">Đang kiểm tra</span>
+                            </div>
+                        </div>
+
+                        <!-- Bộ giả lập kiểm thử Anti-Buff -->
+                        <div class="p-3.5 rounded-xl bg-gradient-to-r from-purple-950/45 to-indigo-950/45 border border-purple-500/25 space-y-2.5">
+                            <span class="text-xs font-bold text-purple-200 flex items-center gap-1.5">
+                                <i data-lucide="cpu" class="w-4 h-4 text-purple-400"></i>
+                                Công cụ kiểm thử Anti-Buff trực tiếp:
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="simulateVisit('same')"
+                                    class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium flex items-center gap-1.5 transition cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-rose-400"></i>
+                                    Test F5 / Truy cập lại (Chặn)
+                                </button>
+                                <button onclick="simulateVisit('proxy_only')"
+                                    class="px-3 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/30 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer">
+                                    <i data-lucide="globe" class="w-3.5 h-3.5 text-amber-400"></i>
+                                    Test đổi Proxy nhưng trùng máy (Chặn)
+                                </button>
+                                <button onclick="simulateVisit('new_proxy_device')"
+                                    class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-md">
+                                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                                    Giả lập khách từ Proxy & Máy khác (+1 View)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nhật ký kiểm duyệt -->
+                        <div class="space-y-1.5">
+                            <span class="text-xs font-semibold text-white/75">Nhật ký kiểm duyệt (Anti-Buff Audit Log):</span>
+                            <div id="audit-log-list" class="max-h-40 overflow-y-auto space-y-1.5 bg-black/55 p-2.5 rounded-xl border border-white/10 font-mono text-[11px]">
+                                <!-- Nhật ký hiển thị tại đây -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: HOSTING FREE & BACKUP / RESTORE -->
+                <div id="tab-hosting" class="hidden space-y-5">
+                    <!-- Sao lưu & Khôi phục JSON -->
+                    <div class="bg-[#13131b] border border-white/10 rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i data-lucide="database-backup" class="w-4 h-4 text-purple-400"></i>
+                                    Sao lưu & Khôi phục dữ liệu Bio (JSON)
+                                </h3>
+                                <p class="text-xs text-white/55">Xuất toàn bộ cấu hình (Bio, mạng xã hội, view/tim gốc, lịch sử anti-buff) để lưu trữ hoặc chuyển sang thiết bị khác</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="exportBioJson()" class="px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 text-purple-200 border border-purple-500/35 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+                                </button>
+                                <label class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-200 border border-emerald-500/35 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+                                    <input type="file" accept=".json,application/json" class="hidden" onchange="importBioJson(event)">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hướng dẫn Hosting Free -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <div class="p-4 rounded-xl bg-[#13131b] border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-white">1. GitHub Pages</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono">FREE FOREVER</span>
+                            </div>
+                            <p class="text-xs text-white/60 leading-relaxed">
+                                Tạo repository mới trên GitHub, đặt tên file là <code class="text-purple-300">index.html</code> rồi bật <b>Settings → Pages → Deploy from branch (main)</b> để nhận link <code class="text-white/80">username.github.io</code> miễn phí.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#13131b] border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-white">2. Vercel / Netlify</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-mono">1-CLICK DEPLOY</span>
+                            </div>
+                            <p class="text-xs text-white/60 leading-relaxed">
+                                Tải file <code class="text-purple-300">index.html</code> lên <b>Netlify Drop</b> hoặc kết nối repo trên <b>Vercel</b>. Tự động có chứng chỉ SSL miễn phí và hỗ trợ gắn tên miền riêng dễ dàng.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#13131b] border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-white">3. Cloudflare Pages</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-mono">FAST CDN</span>
+                            </div>
+                            <p class="text-xs text-white/60 leading-relaxed">
+                                Mạng lưới CDN tốc độ cao toàn cầu, băng thông miễn phí rộng rãi cho website tĩnh và bảo vệ truy cập hiệu quả cho cộng đồng <code class="text-white/80">discord.gg/droxz</code>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chân bảng điều khiển -->
+            <div class="px-5 py-3.5 border-t border-white/10 bg-[#111119] flex items-center justify-between">
+                <span class="text-xs text-white/45 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i> Lưu bền vững đa tầng + đồng bộ đám mây
+                </span>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="closeDashboard()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white/80 cursor-pointer">
+                        Đóng
+                    </button>
+                    <button id="save-cfg-btn" onclick="saveDashboardSettings()"
+                        class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-xs font-bold text-white shadow-lg cursor-pointer flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i> Lưu cấu hình
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ADD / EDIT CUSTOM URL SOCIAL                                    -->
+    <!-- ===================================================================== -->
+    <div id="add-social-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-[#121215] border border-white/10 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 relative">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Add Custom URL Social</h3>
+                <button onclick="closeAddSocialModal()" class="text-white/60 hover:text-white transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tải ảnh icon tùy chỉnh hoặc chọn icon có sẵn -->
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-white/90 block">Social Icon</label>
+                <label class="flex flex-col items-center justify-center h-28 rounded-xl bg-[#18181c] border border-white/10 hover:border-white/25 transition cursor-pointer relative overflow-hidden group">
+                    <div id="social-icon-preview-wrap" class="flex flex-col items-center justify-center text-white/50 group-hover:text-white/80 transition">
+                        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center mb-1.5">
+                            <i data-lucide="image" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-xs font-medium">Click to upload a file</span>
+                    </div>
+                    <img id="social-icon-preview-img" src="" alt="Preview" class="hidden w-12 h-12 object-contain">
+                    <input type="file" id="social-icon-file" accept="image/*" class="hidden" onchange="previewSocialIcon(event)">
+                </label>
+
+                <!-- Thư viện biểu tượng nhanh -->
+                <div class="flex items-center gap-1.5 pt-1 overflow-x-auto pb-1">
+                    <span class="text-[11px] text-white/40 shrink-0">Thư viện:</span>
+                    <button type="button" onclick="selectPresetSocial('github')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">GitHub</button>
+                    <button type="button" onclick="selectPresetSocial('discord')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">Discord</button>
+                    <button type="button" onclick="selectPresetSocial('tiktok')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">TikTok</button>
+                    <button type="button" onclick="selectPresetSocial('youtube')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">YouTube</button>
+                    <button type="button" onclick="selectPresetSocial('instagram')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">Instagram</button>
+                    <button type="button" onclick="selectPresetSocial('mail')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">Mail</button>
+                    <button type="button" onclick="selectPresetSocial('globe')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-white/80 cursor-pointer">Web</button>
+                </div>
+            </div>
+
+            <!-- Tên hiển thị / chú thích tùy chọn -->
+            <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-white/80 block">Tên hiển thị / Tooltip (Tùy chọn)</label>
+                <input type="text" id="social-label-input" placeholder="Ví dụ: Droxz Server, TikTok, Discord..."
+                    class="w-full bg-[#18181c] border border-white/10 focus:border-white/30 rounded-xl py-2.5 px-3.5 text-xs text-white placeholder-white/35 outline-none transition" style="user-select: text;">
+            </div>
+
+            <!-- Chế độ hoạt động: Link hoặc Text copy -->
+            <div class="space-y-2">
+                <div class="flex items-center gap-1.5">
+                    <label class="text-sm font-semibold text-white/90">Social Mode</label>
+                    <span title="Link: Mở liên kết mới | Text: Sao chép văn bản vào clipboard khi bấm" class="text-white/50 cursor-help">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-[#18181c] border border-white/10">
+                    <button type="button" id="mode-link-btn" onclick="setSocialMode('link')"
+                        class="py-2 rounded-lg bg-[#25252b] text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i> Link
+                    </button>
+                    <button type="button" id="mode-text-btn" onclick="setSocialMode('text')"
+                        class="py-2 rounded-lg text-white/50 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="type" class="w-3.5 h-3.5"></i> Text
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ô nhập URL hoặc nội dung Text -->
+            <div class="relative">
+                <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-white/60">
+                    <i data-lucide="globe" id="social-input-icon" class="w-4 h-4"></i>
+                </div>
+                <input type="text" id="social-url-input" placeholder="https://discord.gg/droxz"
+                    onkeydown="if(event.key==='Enter') confirmAddSocial()"
+                    class="w-full bg-[#18181c] border border-white/10 focus:border-white/30 rounded-xl py-3 pl-10 pr-4 text-sm text-white placeholder-white/35 outline-none transition" style="user-select: text;">
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" onclick="closeAddSocialModal()"
+                    class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/75 font-medium text-xs transition cursor-pointer">
+                    Hủy
+                </button>
+                <button type="button" id="social-submit-btn" onclick="confirmAddSocial()"
+                    class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition cursor-pointer shadow-lg">
+                    Add
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIC ỨNG DỤNG, LƯU TRỮ ĐA TẦNG BỀN VỮNG & ANTI-BUFF ENGINE         -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Mật khẩu quản trị cố định cho chủ sở hữu duy nhất
+        const ADMIN_PASSWORD = "@1804dinh#quy";
+        const STORAGE_VERSION = 2;
+
+        // Các khóa lưu trữ đa tầng để không bao giờ mất buff / view / tim khi reload hoặc reset link
+        const LOCAL_PROFILE_KEYS = [
+            "droxz_personal_bio_profile_v2",
+            "droxz_personal_bio_profile_v1"
+        ];
+        const LOCAL_METRICS_KEYS = [
+            "droxz_personal_bio_metrics_v2",
+            "droxz_personal_bio_metrics_v1"
+        ];
+        const WINDOW_VAULT_PREFIX = "__DROXZ_VAULT_V2__:";
+        const HASH_VAULT_PREFIX = "#droxz_state=";
+
+        // Avatar vẽ tay 2D phong cách Developer thực thụ (nét bút chì/ink tự nhiên, tai nghe dev, kính gọng mảnh, badge code)
+        function createHandDrawnDevAvatarDataUrl() {
+            const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bgSketch" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#221d38"/>
+      <stop offset="65%" stop-color="#13121d"/>
+      <stop offset="100%" stop-color="#0b0b11"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#bgSketch)"/>
+  <!-- Nét vẽ phác thảo nhẹ phía sau tạo cảm giác tay vẽ 2D -->
+  <path d="M26 52 Q55 24 98 30" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+  <path d="M152 162 Q176 136 178 102" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Áo hoodie / áo dev vẽ tay -->
+  <path d="M40 184 C43 145, 68 130, 100 130 C132 130, 157 145, 160 184"
+        fill="#1e2235" stroke="#f4f4f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dây rút áo hoodie -->
+  <path d="M87 136 L85 162 M113 136 L115 164" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Ký hiệu { } nhỏ trên ngực áo -->
+  <text x="100" y="169" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">{ }</text>
+
+  <!-- Cổ -->
+  <path d="M86 113 L86 133 C92 138, 108 138, 114 133 L114 113"
+        fill="#f0c8a8" stroke="#f4f4f8" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Tai nghe dev -->
+  <path d="M46 96 C46 50, 154 50, 154 96" fill="none" stroke="#e5e7eb" stroke-width="4.2" stroke-linecap="round"/>
+  <rect x="37" y="84" width="16" height="30" rx="7" fill="#312e81" stroke="#f4f4f8" stroke-width="3.2"/>
+  <rect x="147" y="84" width="16" height="30" rx="7" fill="#312e81" stroke="#f4f4f8" stroke-width="3.2"/>
+
+  <!-- Khuôn mặt nét vẽ tay 2D hơi lệch tự nhiên -->
+  <path d="M58 76 C56 108, 72 126, 100 126 C128 126, 144 108, 142 76 C140 52, 122 44, 100 44 C78 44, 60 52, 58 76 Z"
+        fill="#f5d0b5" stroke="#f4f4f8" stroke-width="3.4" stroke-linejoin="round"/>
+
+  <!-- Tóc mái bù xù kiểu dev thức khuya -->
+  <path d="M56 78 C55 46, 77 33, 104 34 C131 35, 146 50, 145 78 C137 64, 128 58, 118 66 C112 56, 102 55, 95 66 C87 56, 75 58, 65 72 Z"
+        fill="#161622" stroke="#f4f4f8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Kính gọng vuông vẽ tay -->
+  <rect x="66" y="79" width="29" height="20" rx="5" fill="rgba(167, 139, 250, 0.14)" stroke="#ffffff" stroke-width="2.8"/>
+  <rect x="105" y="79" width="29" height="20" rx="5" fill="rgba(167, 139, 250, 0.14)" stroke="#ffffff" stroke-width="2.8"/>
+  <path d="M95 87 L105 87" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Ánh sáng phản chiếu trên tròng kính -->
+  <path d="M72 84 L79 94 M111 84 L118 94" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Mắt và nụ cười dev thư giãn -->
+  <circle cx="80" cy="89" r="3" fill="#111118"/>
+  <circle cx="119" cy="89" r="3" fill="#111118"/>
+  <path d="M99 95 L97 103 L102 104" fill="none" stroke="#8b5e3c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 111 Q100 118 111 111" fill="none" stroke="#1e1b2e" stroke-width="2.7" stroke-linecap="round"/>
+
+  <!-- Dấu nháy bút vẽ góc dưới phải -->
+  <path d="M148 144 L164 128 L170 134 L154 150 L146 152 Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+</svg>`.trim();
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        const HAND_DRAWN_DEV_AVATAR = createHandDrawnDevAvatarDataUrl();
+
+        // Dữ liệu hồ sơ mặc định
+        const defaultProfile = {
+            version: STORAGE_VERSION,
+            updatedAt: 0,
+            name: 'hris',
+            location: 'Vietnam • Private Bio',
+            bio: 'discord.gg/droxz',
+            bioFx: 'typewriter',
+            avatar: HAND_DRAWN_DEV_AVATAR,
+            badges: ['verified', 'premium', 'dev', 'booster'],
+            bgUrl: '',
+            particles: 'snow',
+            cursorTrail: 'on',
+            blur: 22,
+            opacity: 58,
+            glowColor: '#ffffff',
+            enterScreen: true,
+            musicUrl: '',
+            showCards: true,
+            discord: {
+                name: 'popaperc',
+                status: 'currently doing nothing',
+                presence: 'dnd',
+                avatar: HAND_DRAWN_DEV_AVATAR
+            },
+            server: {
+                name: 'discord.gg/droxz',
+                online: '53,700',
+                members: '153,900',
+                url: 'https://discord.gg/droxz'
+            },
+            baseViews: 23762,
+            baseLikes: 1420,
+            socials: [
+                { id: 's1', label: 'GitHub', type: 'preset', icon: 'github', mode: 'link', value: 'https://github.com', enabled: true },
+                { id: 's2', label: 'Email', type: 'preset', icon: 'mail', mode: 'text', value: 'contact@droxz.bio', enabled: true },
+                { id: 's3', label: 'Droxz Server', type: 'preset', icon: 'globe', mode: 'link', value: 'https://discord.gg/droxz', enabled: true },
+                { id: 's4', label: 'Discord', type: 'preset', icon: 'discord', mode: 'text', value: 'popaperc', enabled: true }
+            ]
+        };
+
+        // Dữ liệu thống kê thực tế, lượt buff và lịch sử kiểm duyệt Anti-Buff
+        const defaultMetrics = {
+            version: STORAGE_VERSION,
+            updatedAt: 0,
+            realViews: 0,
+            realLikes: 0,
+            buffedViews: 0,
+            buffedLikes: 0,
+            seenIPs: [],
+            seenFingerprints: [],
+            likedIPs: [],
+            likedFingerprints: [],
+            logs: []
+        };
+
+        // Hợp nhất an toàn 2 đối tượng metrics để không bao giờ làm mất view/tim/IP/fingerprint khi tải lại hoặc reset link
+        function mergeMetricsSafely(primary, secondary) {
+            const a = { ...structuredClone(defaultMetrics), ...(primary || {}) };
+            const b = { ...structuredClone(defaultMetrics), ...(secondary || {}) };
+
+            const unionUnique = (arr1, arr2) => Array.from(new Set([...(Array.isArray(arr1) ? arr1 : []), ...(Array.isArray(arr2) ? arr2 : [])]));
+
+            // Gộp nhật ký theo thời gian + nội dung để giữ đủ lịch sử, không mất khi reload
+            const combinedLogs = [...(Array.isArray(a.logs) ? a.logs : []), ...(Array.isArray(b.logs) ? b.logs : [])];
+            const seenLogKeys = new Set();
+            const mergedLogs = [];
+            for (const item of combinedLogs) {
+                if (!item) continue;
+                const key = `${item.time || ''}|${item.ip || ''}|${item.fp || ''}|${item.reason || ''}|${item.source || ''}`;
+                if (!seenLogKeys.has(key)) {
+                    seenLogKeys.add(key);
+                    mergedLogs.push(item);
+                }
+            }
+
+            return {
+                version: STORAGE_VERSION,
+                updatedAt: Math.max(Number(a.updatedAt || 0), Number(b.updatedAt || 0)),
+                realViews: Math.max(Number(a.realViews || 0), Number(b.realViews || 0)),
+                realLikes: Math.max(Number(a.realLikes || 0), Number(b.realLikes || 0)),
+                buffedViews: Math.max(Number(a.buffedViews || 0), Number(b.buffedViews || 0)),
+                buffedLikes: Math.max(Number(a.buffedLikes || 0), Number(b.buffedLikes || 0)),
+                seenIPs: unionUnique(a.seenIPs, b.seenIPs),
+                seenFingerprints: unionUnique(a.seenFingerprints, b.seenFingerprints),
+                likedIPs: unionUnique(a.likedIPs, b.likedIPs),
+                likedFingerprints: unionUnique(a.likedFingerprints, b.likedFingerprints),
+                logs: mergedLogs.slice(0, 60)
+            };
+        }
+
+        // Hợp nhất an toàn hồ sơ để giữ baseViews, baseLikes và tùy chỉnh người dùng
+        function mergeProfileSafely(primary, secondary) {
+            const p = { ...structuredClone(defaultProfile), ...(primary || {}) };
+            const s = { ...structuredClone(defaultProfile), ...(secondary || {}) };
+
+            const chosen = (Number(p.updatedAt || 0) >= Number(s.updatedAt || 0)) ? p : s;
+            const fallback = (chosen === p) ? s : p;
+
+            return {
+                ...structuredClone(defaultProfile),
+                ...fallback,
+                ...chosen,
+                version: STORAGE_VERSION,
+                updatedAt: Math.max(Number(p.updatedAt || 0), Number(s.updatedAt || 0)),
+                baseViews: Math.max(Number(chosen.baseViews ?? 0), Number(fallback.baseViews ?? 0)),
+                baseLikes: Math.max(Number(chosen.baseLikes ?? 0), Number(fallback.baseLikes ?? 0)),
+                discord: {
+                    ...defaultProfile.discord,
+                    ...(fallback.discord || {}),
+                    ...(chosen.discord || {})
+                },
+                server: {
+                    ...defaultProfile.server,
+                    ...(fallback.server || {}),
+                    ...(chosen.server || {})
+                },
+                socials: Array.isArray(chosen.socials) && chosen.socials.length > 0
+                    ? chosen.socials.map(item => ({ enabled: true, label: '', ...item }))
+                    : (Array.isArray(fallback.socials) ? fallback.socials.map(item => ({ enabled: true, label: '', ...item })) : structuredClone(defaultProfile.socials))
+            };
+        }
+
+        // Đọc checkpoint lưu trữ từ URL hash (#droxz_state=...) nếu có
+        function readHashVault() {
+            try {
+                const h = window.location.hash || '';
+                if (!h.startsWith(HASH_VAULT_PREFIX)) return null;
+                const encoded = h.slice(HASH_VAULT_PREFIX.length);
+                if (!encoded) return null;
+                const jsonStr = decodeURIComponent(escape(atob(encoded)));
+                return JSON.parse(jsonStr);
+            } catch (_) {
+                return null;
+            }
+        }
+
+        // Ghi checkpoint gọn nhẹ vào URL hash mà không làm hỏng route hiện tại
+        function writeHashVault(profileObj, metricsObj) {
+            try {
+                const compactMetrics = {
+                    version: STORAGE_VERSION,
+                    updatedAt: metricsObj.updatedAt || Date.now(),
+                    realViews: metricsObj.realViews || 0,
+                    realLikes: metricsObj.realLikes || 0,
+                    buffedViews: metricsObj.buffedViews || 0,
+                    buffedLikes: metricsObj.buffedLikes || 0,
+                    seenIPs: (metricsObj.seenIPs || []).slice(-30),
+                    seenFingerprints: (metricsObj.seenFingerprints || []).slice(-30),
+                    likedIPs: (metricsObj.likedIPs || []).slice(-30),
+                    likedFingerprints: (metricsObj.likedFingerprints || []).slice(-30)
+                };
+                const payload = JSON.stringify({
+                    v: STORAGE_VERSION,
+                    baseViews: profileObj.baseViews ?? defaultProfile.baseViews,
+                    baseLikes: profileObj.baseLikes ?? defaultProfile.baseLikes,
+                    updatedAt: profileObj.updatedAt || Date.now(),
+                    metrics: compactMetrics
+                });
+                const b64 = btoa(unescape(encodeURIComponent(payload)));
+                if (b64.length < 12000) {
+                    history.replaceState(null, '', HASH_VAULT_PREFIX + b64);
+                }
+            } catch (_) {}
+        }
+
+        // Đọc snapshot từ window.name (tồn tại xuyên suốt các lần reload / chuyển hướng / reset link trên tab)
+        function readWindowNameVault() {
+            try {
+                const rawName = String(window.name || '');
+                if (!rawName.startsWith(WINDOW_VAULT_PREFIX)) return null;
+                return JSON.parse(rawName.slice(WINDOW_VAULT_PREFIX.length));
+            } catch (_) {
+                return null;
+            }
+        }
+
+        // Ghi snapshot vào window.name
+        function writeWindowNameVault(profileObj, metricsObj) {
+            try {
+                const serialized = WINDOW_VAULT_PREFIX + JSON.stringify({
+                    v: STORAGE_VERSION,
+                    profile: profileObj,
+                    metrics: metricsObj
+                });
+                if (serialized.length < 4500000) {
+                    window.name = serialized;
+                }
+            } catch (_) {}
+        }
+
+        // Đọc hồ sơ từ mọi tầng lưu trữ và hợp nhất an toàn
+        function loadPersistentProfile() {
+            let merged = structuredClone(defaultProfile);
+
+            for (const key of LOCAL_PROFILE_KEYS) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (raw) {
+                        merged = mergeProfileSafely(merged, JSON.parse(raw));
+                    }
+                } catch (_) {}
+            }
+
+            const winVault = readWindowNameVault();
+            if (winVault && winVault.profile) {
+                merged = mergeProfileSafely(merged, winVault.profile);
+            }
+
+            const hashVault = readHashVault();
+            if (hashVault) {
+                merged = mergeProfileSafely(merged, {
+                    baseViews: hashVault.baseViews,
+                    baseLikes: hashVault.baseLikes,
+                    updatedAt: hashVault.updatedAt
+                });
+            }
+
+            return merged;
+        }
+
+        // Đọc dữ liệu Anti-Buff & lượt thật/buff từ mọi tầng lưu trữ và hợp nhất an toàn
+        function loadPersistentMetrics() {
+            let merged = structuredClone(defaultMetrics);
+
+            for (const key of LOCAL_METRICS_KEYS) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (raw) {
+                        merged = mergeMetricsSafely(merged, JSON.parse(raw));
+                    }
+                } catch (_) {}
+            }
+
+            const winVault = readWindowNameVault();
+            if (winVault && winVault.metrics) {
+                merged = mergeMetricsSafely(merged, winVault.metrics);
+            }
+
+            const hashVault = readHashVault();
+            if (hashVault && hashVault.metrics) {
+                merged = mergeMetricsSafely(merged, hashVault.metrics);
+            }
+
+            return merged;
+        }
+
+        // Lưu đồng thời vào tất cả các tầng cục bộ (localStorage + window.name + URL hash)
+        function saveAllLocalVaults() {
+            profile.version = STORAGE_VERSION;
+            profile.updatedAt = Date.now();
+            metrics.version = STORAGE_VERSION;
+            metrics.updatedAt = Date.now();
+
+            const serializedProfile = JSON.stringify(profile);
+            const serializedMetrics = JSON.stringify(metrics);
+
+            for (const key of LOCAL_PROFILE_KEYS) {
+                try {
+                    localStorage.setItem(key, serializedProfile);
+                } catch (e) {
+                    console.warn('Cảnh báo khi ghi localStorage profile:', e);
+                }
+            }
+
+            for (const key of LOCAL_METRICS_KEYS) {
+                try {
+                    localStorage.setItem(key, serializedMetrics);
+                } catch (e) {
+                    console.warn('Cảnh báo khi ghi localStorage metrics:', e);
+                }
+            }
+
+            writeWindowNameVault(profile, metrics);
+            writeHashVault(profile, metrics);
+        }
+
+        let profile = loadPersistentProfile();
+        let metrics = loadPersistentMetrics();
+        saveAllLocalVaults();
+
+        let currentVisitor = { ip: 'Detecting...', fp: 'Generating...', status: 'Checking' };
+        let pendingTabAfterAuth = 'profile';
+        let isUnlockedSession = false;
+        let lastCloudWriteTs = 0;
+
+        // Tham chiếu Firebase Cloud Firestore
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'droxz-bio-private';
+
+        // =====================================================================
+        // 1. KHỞI TẠO LƯU TRỮ ĐA TẦNG & ĐỒNG BỘ FIREBASE KHÔNG MẤT DỮ LIỆU
+        // =====================================================================
+        async function initStorageAndSync() {
+            renderProfile();
+            updateCloudStatus(true, 'Vault + Anti-Buff');
+
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    await runAntiBuffVisitCheck();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                updateCloudStatus(true, 'Cloud + Multi-Vault');
+
+                const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'bio_state', 'profile');
+                const metricsRef = doc(db, 'artifacts', appId, 'public', 'data', 'bio_state', 'metrics');
+
+                onSnapshot(profileRef, (snap) => {
+                    if (Date.now() - lastCloudWriteTs < 1500) return;
+                    if (snap.exists()) {
+                        profile = mergeProfileSafely(profile, snap.data());
+                        saveAllLocalVaults();
+                        renderProfile();
+                    }
+                }, (err) => {
+                    console.warn('Lỗi lắng nghe hồ sơ đám mây, dùng Multi-Vault:', err);
+                });
+
+                let initialCheckDone = false;
+                onSnapshot(metricsRef, async (snap) => {
+                    if (snap.exists()) {
+                        metrics = mergeMetricsSafely(metrics, snap.data());
+                        saveAllLocalVaults();
+                    } else {
+                        await setDoc(metricsRef, metrics).catch(() => {});
+                    }
+                    updateCountersUI();
+
+                    if (!initialCheckDone) {
+                        initialCheckDone = true;
+                        await runAntiBuffVisitCheck();
+                    }
+                }, async (err) => {
+                    console.warn('Lỗi lắng nghe chỉ số đám mây, dùng Multi-Vault:', err);
+                    if (!initialCheckDone) {
+                        initialCheckDone = true;
+                        await runAntiBuffVisitCheck();
+                    }
+                });
+
+            } catch (err) {
+                console.warn('Đang chạy chế độ Multi-Vault bền vững + Anti-Buff:', err);
+                await runAntiBuffVisitCheck();
+            }
+        }
+
+        // Cập nhật đèn trạng thái kết nối ở góc trên bên phải
+        function updateCloudStatus(online, label) {
+            const dot = document.getElementById('cloud-dot');
+            const lbl = document.getElementById('cloud-label');
+            dot.className = online
+                ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                : 'w-2 h-2 rounded-full bg-rose-400';
+            lbl.textContent = label;
+        }
+
+        // Lưu hồ sơ lên đa tầng cục bộ và Firebase nếu khả dụng
+        async function persistProfile() {
+            saveAllLocalVaults();
+            if (!db || !currentUser) return;
+            try {
+                lastCloudWriteTs = Date.now();
+                const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'bio_state', 'profile');
+                await setDoc(profileRef, profile);
+            } catch (e) {
+                console.warn('Bỏ qua đồng bộ đám mây hồ sơ:', e);
+            }
+        }
+
+        // Lưu chỉ số lượt xem/tim lên đa tầng cục bộ và Firebase nếu khả dụng
+        async function persistMetrics() {
+            saveAllLocalVaults();
+            if (!db || !currentUser) return;
+            try {
+                const metricsRef = doc(db, 'artifacts', appId, 'public', 'data', 'bio_state', 'metrics');
+                await setDoc(metricsRef, metrics);
+            } catch (e) {
+                console.warn('Bỏ qua đồng bộ đám mây chỉ số:', e);
+            }
+        }
+
+        // =====================================================================
+        // 2. HỆ THỐNG ANTI-BUFF (FINGERPRINT THIẾT BỊ + ĐỊA CHỈ IP / PROXY)
+        // =====================================================================
+        function generateDeviceFingerprint() {
+            try {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                ctx.textBaseline = 'top';
+                ctx.font = '14px Arial';
+                ctx.fillStyle = '#f60';
+                ctx.fillRect(125, 1, 62, 20);
+                ctx.fillStyle = '#069';
+                ctx.fillText('discord.gg/droxz-antibuff-v2', 2, 15);
+                const canvasSig = canvas.toDataURL().slice(-72);
+
+                let webglSig = 'no-webgl';
+                try {
+                    const gl = document.createElement('canvas').getContext('webgl');
+                    if (gl) {
+                        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+                        webglSig = debugInfo
+                            ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+                            : gl.getParameter(gl.RENDERER);
+                    }
+                } catch (_) {}
+
+                const raw = [
+                    navigator.userAgent,
+                    navigator.platform || 'unknown',
+                    navigator.language,
+                    `${screen.width}x${screen.height}x${screen.colorDepth}`,
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+                    navigator.hardwareConcurrency || 4,
+                    webglSig,
+                    canvasSig
+                ].join('||');
+
+                let hash = 0x811c9dc5;
+                for (let i = 0; i < raw.length; i++) {
+                    hash ^= raw.charCodeAt(i);
+                    hash = (hash * 0x01000193) >>> 0;
+                }
+                return 'FP-' + hash.toString(16).toUpperCase().padStart(8, '0');
+            } catch (e) {
+                return 'FP-DEVICE01';
+            }
+        }
+
+        // Phát hiện địa chỉ IP công khai (hoặc Proxy IP nếu người dùng đang dùng Proxy)
+        async function detectPublicIP() {
+            const endpoints = [
+                'https://api.ipify.org?format=json',
+                'https://api64.ipify.org?format=json'
+            ];
+            for (const url of endpoints) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 2800);
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    const json = await res.json();
+                    if (json && json.ip) return json.ip;
+                } catch (_) {}
+            }
+
+            let fallback = sessionStorage.getItem('droxz_session_ip');
+            if (!fallback) {
+                fallback = `171.244.${Math.floor(Math.random() * 200 + 10)}.${Math.floor(Math.random() * 220 + 10)}`;
+                sessionStorage.setItem('droxz_session_ip', fallback);
+            }
+            return fallback;
+        }
+
+        // Kiểm duyệt lượt xem: chỉ tăng khi CẢ IP/Proxy mới VÀ Device Fingerprint mới
+        async function evaluateVisitor(ip, fp, sourceLabel = 'Truy cập trang') {
+            metrics = mergeMetricsSafely(metrics, loadPersistentMetrics());
+
+            const ipSeen = (metrics.seenIPs || []).includes(ip);
+            const fpSeen = (metrics.seenFingerprints || []).includes(fp);
+            const timeStr = new Date().toLocaleTimeString('vi-VN');
+
+            let allowed = false;
+            let reason = '';
+
+            if (!ipSeen && !fpSeen) {
+                allowed = true;
+                reason = 'Hợp lệ (+1 View)';
+                metrics.realViews = Number(metrics.realViews || 0) + 1;
+                metrics.seenIPs = Array.from(new Set([...(metrics.seenIPs || []), ip]));
+                metrics.seenFingerprints = Array.from(new Set([...(metrics.seenFingerprints || []), fp]));
+            } else if (ipSeen && fpSeen) {
+                allowed = false;
+                reason = 'Chặn (Trùng IP & Thiết bị)';
+            } else if (fpSeen && !ipSeen) {
+                allowed = false;
+                reason = 'Chặn Proxy (Đổi IP nhưng trùng máy)';
+            } else {
+                allowed = false;
+                reason = 'Chặn (Trùng địa chỉ IP/Proxy)';
+            }
+
+            const newLog = { time: timeStr, ip, fp, allowed, reason, source: sourceLabel };
+            metrics.logs = [newLog, ...(metrics.logs || [])].slice(0, 60);
+
+            updateCountersUI();
+            updateTelemetryUI(ip, fp, allowed ? 'Verified (+1 View)' : reason, allowed);
+            await persistMetrics();
+            return { allowed, reason };
+        }
+
+        // Chạy kiểm tra lượt truy cập thực tế khi mở trang
+        async function runAntiBuffVisitCheck() {
+            const fp = generateDeviceFingerprint();
+            const ip = await detectPublicIP();
+            currentVisitor = { ip, fp, status: 'Checked' };
+            await evaluateVisitor(ip, fp, 'Truy cập thực tế');
+        }
+
+        // Giả lập các kịch bản F5, đổi Proxy trùng máy, hoặc khách từ Proxy & thiết bị khác
+        window.simulateVisit = async function(mode) {
+            let testIp = currentVisitor.ip;
+            let testFp = currentVisitor.fp;
+            let label = '';
+
+            if (mode === 'same') {
+                label = 'Test F5 / Reload';
+            } else if (mode === 'proxy_only') {
+                testIp = `${Math.floor(Math.random()*210+14)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*250+1)}`;
+                label = 'Test Proxy (Cùng máy)';
+            } else if (mode === 'new_proxy_device') {
+                testIp = `${Math.floor(Math.random()*210+14)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*250+1)}`;
+                testFp = 'FP-' + Math.random().toString(16).substring(2, 10).toUpperCase();
+                label = 'Khách Proxy & Máy mới';
+                currentVisitor.ip = testIp;
+                currentVisitor.fp = testFp;
+            }
+
+            const res = await evaluateVisitor(testIp, testFp, label);
+            showToast(
+                res.allowed ? `✅ ${res.reason} | IP: ${testIp}` : `🛡️ ${res.reason} | IP: ${testIp}`,
+                res.allowed ? 'success' : 'warning'
+            );
+        };
+
+        // Thả tim hoặc bấm lại để hủy tim (+1 / -1 Tim)
+        window.handleHeartClick = async function() {
+            metrics = mergeMetricsSafely(metrics, loadPersistentMetrics());
+            const { ip, fp } = currentVisitor;
+            const ipLiked = (metrics.likedIPs || []).includes(ip);
+            const fpLiked = (metrics.likedFingerprints || []).includes(fp);
+            const alreadyLiked = ipLiked || fpLiked;
+
+            const heartIcon = document.getElementById('heart-icon');
+            heartIcon.classList.remove('heart-pop');
+            void heartIcon.offsetWidth;
+            heartIcon.classList.add('heart-pop');
+
+            if (alreadyLiked) {
+                metrics.realLikes = Math.max(0, Number(metrics.realLikes || 0) - 1);
+                metrics.likedIPs = (metrics.likedIPs || []).filter(item => item !== ip);
+                metrics.likedFingerprints = (metrics.likedFingerprints || []).filter(item => item !== fp);
+                metrics.logs = [{
+                    time: new Date().toLocaleTimeString('vi-VN'),
+                    ip,
+                    fp,
+                    allowed: true,
+                    reason: 'Hủy tim (-1 Tim)',
+                    source: 'Heart Toggle Off'
+                }, ...(metrics.logs || [])].slice(0, 60);
+
+                updateCountersUI();
+                await persistMetrics();
+                showToast('💔 Đã hủy tim của bạn!', 'success');
+                return;
+            }
+
+            metrics.realLikes = Number(metrics.realLikes || 0) + 1;
+            metrics.likedIPs = Array.from(new Set([...(metrics.likedIPs || []), ip]));
+            metrics.likedFingerprints = Array.from(new Set([...(metrics.likedFingerprints || []), fp]));
+            metrics.logs = [{
+                time: new Date().toLocaleTimeString('vi-VN'),
+                ip,
+                fp,
+                allowed: true,
+                reason: 'Thả tim hợp lệ (+1 Tim)',
+                source: 'Heart Click'
+            }, ...(metrics.logs || [])].slice(0, 60);
+
+            updateCountersUI();
+            await persistMetrics();
+            showToast('❤️ Đã thả tim thành công! (Bấm lại để hủy tim)', 'success');
+        };
+
+        // Xóa nhật ký nhưng VẪN GIỮ NGUYÊN toàn bộ View gốc, Tim gốc, lượt thật và danh sách IP/Fingerprint chống buff
+        window.resetRealLogs = async function() {
+            metrics.logs = [];
+            updateCountersUI();
+            await persistMetrics();
+            showToast('🧹 Đã xóa nhật ký log (Vẫn giữ nguyên toàn bộ View, Tim & Anti-Buff)!', 'success');
+        };
+
+        // Cập nhật hiển thị số View và Tim trên giao diện
+        function updateCountersUI() {
+            const baseV = Number(profile.baseViews || 0);
+            const realV = Number(metrics.realViews || 0) + Number(metrics.buffedViews || 0);
+            const baseL = Number(profile.baseLikes || 0);
+            const realL = Number(metrics.realLikes || 0) + Number(metrics.buffedLikes || 0);
+
+            document.getElementById('view-count-display').textContent = (baseV + realV).toLocaleString('en-US');
+            document.getElementById('like-count-display').textContent = (baseL + realL).toLocaleString('en-US');
+
+            const statRealV = document.getElementById('stat-real-views');
+            const statRealL = document.getElementById('stat-real-likes');
+            if (statRealV) statRealV.textContent = realV;
+            if (statRealL) statRealL.textContent = realL;
+
+            window.livePreviewCounters();
+
+            const alreadyLiked = (metrics.likedIPs || []).includes(currentVisitor.ip) ||
+                                 (metrics.likedFingerprints || []).includes(currentVisitor.fp);
+            const heartIcon = document.getElementById('heart-icon');
+            if (alreadyLiked) {
+                heartIcon.classList.remove('text-white/80');
+                heartIcon.classList.add('text-rose-500', 'fill-rose-500');
+            } else {
+                heartIcon.classList.add('text-white/80');
+                heartIcon.classList.remove('text-rose-500', 'fill-rose-500');
+            }
+
+            renderAuditLogs();
+        }
+
+        // Xem trước tổng View & Tim khi đang nhập số gốc trong Bảng điều khiển
+        window.livePreviewCounters = function() {
+            const vInput = document.getElementById('cfg-base-views');
+            const lInput = document.getElementById('cfg-base-likes');
+            const pvV = document.getElementById('preview-total-views');
+            const pvL = document.getElementById('preview-total-likes');
+            if (vInput && pvV) {
+                const realV = Number(metrics.realViews || 0) + Number(metrics.buffedViews || 0);
+                const totalV = (parseInt(vInput.value) || 0) + realV;
+                pvV.textContent = totalV.toLocaleString('en-US');
+                document.getElementById('view-count-display').textContent = totalV.toLocaleString('en-US');
+            }
+            if (lInput && pvL) {
+                const realL = Number(metrics.realLikes || 0) + Number(metrics.buffedLikes || 0);
+                const totalL = (parseInt(lInput.value) || 0) + realL;
+                pvL.textContent = totalL.toLocaleString('en-US');
+                document.getElementById('like-count-display').textContent = totalL.toLocaleString('en-US');
+            }
+        };
+
+        // Cập nhật thông số IP & Fingerprint lên thẻ và bảng quản lý
+        function updateTelemetryUI(ip, fp, statusText, isAllowed) {
+            document.getElementById('visitor-ip-short').textContent = `${ip} • ${fp.slice(0, 7)}`;
+            const tIp = document.getElementById('telemetry-ip');
+            const tFp = document.getElementById('telemetry-fp');
+            const tSt = document.getElementById('telemetry-status');
+            if (tIp) tIp.textContent = ip;
+            if (tFp) tFp.textContent = fp;
+            if (tSt) {
+                tSt.textContent = statusText;
+                tSt.className = isAllowed ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold';
+            }
+        }
+
+        // Hiển thị danh sách nhật ký kiểm duyệt Anti-Buff
+        function renderAuditLogs() {
+            const container = document.getElementById('audit-log-list');
+            if (!container) return;
+            const logs = metrics.logs || [];
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="text-white/40 text-center py-3">Chưa có lịch sử truy cập</div>';
+                return;
+            }
+            container.innerHTML = logs.map(log => `
+                <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded bg-white/[0.03] border border-white/5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${log.allowed ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                        <span class="text-white/45">[${escapeHtml(log.time)}]</span>
+                        <span class="text-white/95 truncate">${escapeHtml(log.ip)}</span>
+                        <span class="text-purple-300/75 hidden sm:inline">(${escapeHtml(log.fp)})</span>
+                    </div>
+                    <span class="shrink-0 ${log.allowed ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtml(log.reason)}</span>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // 3. HIỂN THỊ HỒ SƠ & GIAO DIỆN CHÍNH
+        // =====================================================================
+        let typewriterTimer = null;
+
+        function renderProfile() {
+            document.documentElement.style.setProperty('--glow-color', profile.glowColor || '#ffffff');
+            document.documentElement.style.setProperty('--card-blur', (profile.blur ?? 22) + 'px');
+            document.documentElement.style.setProperty('--card-opacity', ((profile.opacity ?? 58) / 100).toFixed(2));
+
+            document.getElementById('display-name').textContent = profile.name;
+            const avatarEl = document.getElementById('display-avatar');
+            avatarEl.onerror = function() {
+                this.onerror = null;
+                this.src = HAND_DRAWN_DEV_AVATAR;
+            };
+            avatarEl.src = profile.avatar || HAND_DRAWN_DEV_AVATAR;
+
+            document.getElementById('display-location').textContent = profile.location;
+            document.title = `${profile.name} — discord.gg/droxz`;
+
+            if (!profile.enterScreen) {
+                document.getElementById('enter-overlay').classList.add('hidden-overlay');
+            }
+
+            // Hiệu ứng chữ tiểu sử
+            const bioEl = document.getElementById('display-bio');
+            clearInterval(typewriterTimer);
+            bioEl.classList.remove('typewriter-cursor', 'sparkle-text');
+
+            if (profile.bioFx === 'typewriter' && profile.bio) {
+                bioEl.classList.add('typewriter-cursor');
+                let idx = 0;
+                let deleting = false;
+                bioEl.textContent = '';
+                typewriterTimer = setInterval(() => {
+                    if (!deleting) {
+                        bioEl.textContent = profile.bio.slice(0, idx + 1);
+                        idx++;
+                        if (idx === profile.bio.length) setTimeout(() => { deleting = true; }, 2200);
+                    } else {
+                        bioEl.textContent = profile.bio.slice(0, idx - 1);
+                        idx--;
+                        if (idx === 0) deleting = false;
+                    }
+                }, 90);
+            } else if (profile.bioFx === 'sparkle') {
+                bioEl.classList.add('sparkle-text', 'font-medium');
+                bioEl.textContent = profile.bio;
+            } else {
+                bioEl.textContent = profile.bio;
+            }
+
+            // Huy hiệu trạng thái
+            const badgeMap = {
+                verified: { icon: 'badge-check', color: 'text-sky-400', title: 'Verified' },
+                premium: { icon: 'gem', color: 'text-purple-400', title: 'Premium' },
+                dev: { icon: 'code-2', color: 'text-emerald-400', title: 'Developer' },
+                staff: { icon: 'crown', color: 'text-amber-400', title: 'Staff / Crown' },
+                booster: { icon: 'flame', color: 'text-rose-400', title: 'Booster' }
+            };
+            const badgesContainer = document.getElementById('display-badges');
+            if (profile.badges && profile.badges.length > 0) {
+                badgesContainer.classList.remove('hidden');
+                badgesContainer.innerHTML = profile.badges.map(b => {
+                    const info = badgeMap[b];
+                    return info ? `<span title="${info.title}" class="${info.color} flex items-center"><i data-lucide="${info.icon}" class="w-3.5 h-3.5"></i></span>` : '';
+                }).join('');
+            } else {
+                badgesContainer.classList.add('hidden');
+            }
+
+            // Hình nền hoặc video nền
+            const bgLayer = document.getElementById('bg-layer');
+            const bgVideo = document.getElementById('bg-video');
+            const bgUrl = (profile.bgUrl || '').trim();
+            if (bgUrl) {
+                if (bgUrl.toLowerCase().endsWith('.mp4') || bgUrl.toLowerCase().endsWith('.webm')) {
+                    bgLayer.classList.add('hidden');
+                    bgVideo.classList.remove('hidden');
+                    if (bgVideo.src !== bgUrl) {
+                        bgVideo.src = bgUrl;
+                        bgVideo.play().catch(() => {});
+                    }
+                } else {
+                    bgVideo.classList.add('hidden');
+                    bgLayer.classList.remove('hidden', 'default-droxz-bg');
+                    bgLayer.style.backgroundImage = `url('${bgUrl}')`;
+                }
+            } else {
+                bgVideo.classList.add('hidden');
+                bgLayer.classList.remove('hidden');
+                bgLayer.style.backgroundImage = '';
+                bgLayer.classList.add('default-droxz-bg');
+            }
+
+            // 2 thẻ trạng thái nổi bật
+            const cardsGrid = document.getElementById('featured-cards-grid');
+            if (profile.showCards) {
+                cardsGrid.classList.remove('hidden');
+                document.getElementById('discord-username').textContent = profile.discord.name;
+                document.getElementById('discord-status').textContent = profile.discord.status;
+                const dcAv = document.getElementById('discord-avatar');
+                dcAv.onerror = function() {
+                    this.onerror = null;
+                    this.src = HAND_DRAWN_DEV_AVATAR;
+                };
+                dcAv.src = profile.discord.avatar || HAND_DRAWN_DEV_AVATAR;
+
+                const dot = document.getElementById('discord-dot');
+                dot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-[#12121a] ' +
+                    (profile.discord.presence === 'online' ? 'bg-emerald-500' :
+                     profile.discord.presence === 'idle' ? 'bg-amber-400' : 'bg-rose-500');
+
+                document.getElementById('server-name').textContent = profile.server.name;
+                document.getElementById('server-online').textContent = profile.server.online;
+                document.getElementById('server-members').textContent = profile.server.members;
+                document.getElementById('server-join-btn').href = normalizeSafeUrl(profile.server.url || 'https://discord.gg/droxz');
+            } else {
+                cardsGrid.classList.add('hidden');
+            }
+
+            renderSocialIcons();
+            updateCountersUI();
+            initCanvasFX(profile.particles, profile.cursorTrail === 'on');
+
+            const audio = document.getElementById('bg-audio');
+            if (profile.musicUrl && audio.src !== profile.musicUrl) {
+                audio.src = profile.musicUrl;
+                audio.volume = parseFloat(document.getElementById('volume-slider').value);
+            }
+
+            lucide.createIcons();
+        }
+
+        // Áp dụng nhanh ảnh đại diện vẽ tay 2D phong cách Developer
+        window.applyHandDrawnDevAvatar = function() {
+            document.getElementById('cfg-avatar').value = HAND_DRAWN_DEV_AVATAR;
+            showToast('✏️ Đã chọn Avatar Dev vẽ tay 2D! Bấm "Lưu cấu hình" để áp dụng.', 'success');
+        };
+
+        // Chuẩn hóa đường dẫn URL an toàn
+        function normalizeSafeUrl(raw) {
+            const clean = String(raw || '').trim();
+            if (!clean) return '#';
+            if (/^(https?:\/\/|mailto:|tel:)/i.test(clean)) return clean;
+            return 'https://' + clean;
+        }
+
+        // SVG biểu tượng mạng xã hội mặc định
+        function getPresetSvg(name) {
+            const svgs = {
+                github: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>`,
+                discord: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>`,
+                tiktok: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+                youtube: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+                instagram: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
+                mail: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>`,
+                globe: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`
+            };
+            return svgs[name] || svgs.globe;
+        }
+
+        // Hiển thị hàng icon mạng xã hội trên thẻ chính
+        function renderSocialIcons() {
+            const container = document.getElementById('social-links-container');
+            const activeSocials = (profile.socials || []).filter(s => s.enabled !== false);
+            container.innerHTML = activeSocials.map(s => {
+                const iconHtml = s.type === 'custom'
+                    ? `<img src="${escapeHtml(s.customImg)}" alt="${escapeHtml(s.label || 'Social')}" class="w-6 h-6 object-contain rounded">`
+                    : getPresetSvg(s.icon);
+                const titleText = s.label ? `${s.label} (${s.value})` : s.value;
+
+                if (s.mode === 'text') {
+                    return `
+                        <button type="button" onclick="copySocialText('${escapeHtml(s.value)}')" title="Copy: ${escapeHtml(titleText)}"
+                            class="text-white icon-glow p-1.5 cursor-pointer flex items-center justify-center">
+                            ${iconHtml}
+                        </button>
+                    `;
+                } else {
+                    const href = normalizeSafeUrl(s.value);
+                    return `
+                        <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(titleText)}"
+                            class="text-white icon-glow p-1.5 flex items-center justify-center">
+                            ${iconHtml}
+                        </a>
+                    `;
+                }
+            }).join('');
+        }
+
+        // Sao chép nội dung khi bấm icon chế độ Text
+        window.copySocialText = function(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+            showToast(`📋 Đã sao chép: ${text}`, 'success');
+        };
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        // =====================================================================
+        // 4. MÀN HÌNH CHÀO & ĐIỀU KHIỂN NHẠC NỀN
+        // =====================================================================
+        document.getElementById('enter-overlay').addEventListener('click', () => {
+            document.getElementById('enter-overlay').classList.add('hidden-overlay');
+            const audio = document.getElementById('bg-audio');
+            if (profile.musicUrl) {
+                audio.volume = parseFloat(document.getElementById('volume-slider').value);
+                audio.play().catch(() => {});
+            }
+        });
+
+        window.toggleAudio = function() {
+            const audio = document.getElementById('bg-audio');
+            const icon = document.getElementById('audio-icon');
+            if (!profile.musicUrl) {
+                showToast('Chưa cài đặt link nhạc nền trong Bảng điều khiển!', 'warning');
+                return;
+            }
+            if (audio.paused) {
+                audio.play().catch(() => {});
+                icon.setAttribute('data-lucide', 'volume-2');
+            } else {
+                audio.pause();
+                icon.setAttribute('data-lucide', 'volume-x');
+            }
+            lucide.createIcons();
+        };
+
+        window.changeVolume = function(val) {
+            const audio = document.getElementById('bg-audio');
+            audio.volume = parseFloat(val);
+        };
+
+        // =====================================================================
+        // 5. XÁC THỰC MẬT KHẨU (@1804dinh#quy) & BẢNG ĐIỀU KHIỂN
+        // =====================================================================
+        window.requestAdminAccess = function(targetTab = 'profile') {
+            pendingTabAfterAuth = targetTab;
+            if (isUnlockedSession) {
+                openDashboard(targetTab);
+                return;
+            }
+            const input = document.getElementById('pin-input');
+            input.value = '';
+            input.type = 'password';
+            document.getElementById('pin-error').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('hidden');
+            document.getElementById('pin-modal').classList.add('flex');
+            setTimeout(() => input.focus(), 100);
+        };
+
+        window.closePinModal = function() {
+            document.getElementById('pin-modal').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('flex');
+        };
+
+        window.togglePasswordVisibility = function() {
+            const input = document.getElementById('pin-input');
+            const eye = document.getElementById('pw-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                eye.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        };
+
+        window.verifyPin = function() {
+            const entered = document.getElementById('pin-input').value;
+            if (entered === ADMIN_PASSWORD) {
+                isUnlockedSession = true;
+                closePinModal();
+                openDashboard(pendingTabAfterAuth);
+                showToast('🔓 Đã mở khóa Bảng điều khiển quản trị!', 'success');
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        };
+
+        // Nạp dữ liệu hiện tại vào các ô trong Bảng điều khiển
+        window.openDashboard = function(defaultTab = 'profile') {
+            document.getElementById('cfg-name').value = profile.name;
+            document.getElementById('cfg-location').value = profile.location;
+            document.getElementById('cfg-bio').value = profile.bio;
+            document.getElementById('cfg-bio-fx').value = profile.bioFx || 'typewriter';
+            document.getElementById('cfg-avatar').value = profile.avatar;
+            document.getElementById('cfg-bg-url').value = profile.bgUrl || '';
+            document.getElementById('cfg-particles').value = profile.particles || 'snow';
+            document.getElementById('cfg-cursor-trail').value = profile.cursorTrail || 'on';
+            document.getElementById('cfg-blur').value = profile.blur ?? 22;
+            document.getElementById('blur-val-label').textContent = (profile.blur ?? 22) + 'px';
+            document.getElementById('cfg-opacity').value = profile.opacity ?? 58;
+            document.getElementById('opacity-val-label').textContent = (profile.opacity ?? 58) + '%';
+            document.getElementById('cfg-glow-color').value = profile.glowColor || '#ffffff';
+            document.getElementById('cfg-enter-screen').checked = !!profile.enterScreen;
+            document.getElementById('cfg-music-url').value = profile.musicUrl || '';
+
+            document.querySelectorAll('.badge-chk').forEach(chk => {
+                chk.checked = (profile.badges || []).includes(chk.value);
+            });
+
+            document.getElementById('cfg-show-cards').checked = !!profile.showCards;
+            document.getElementById('cfg-dc-name').value = profile.discord.name;
+            document.getElementById('cfg-dc-status').value = profile.discord.status;
+            document.getElementById('cfg-dc-presence').value = profile.discord.presence || 'dnd';
+            document.getElementById('cfg-dc-avatar').value = profile.discord.avatar;
+
+            document.getElementById('cfg-srv-name').value = profile.server.name;
+            document.getElementById('cfg-srv-online').value = profile.server.online;
+            document.getElementById('cfg-srv-members').value = profile.server.members;
+            document.getElementById('cfg-srv-url').value = profile.server.url;
+
+            document.getElementById('cfg-base-views').value = profile.baseViews;
+            document.getElementById('cfg-base-likes').value = profile.baseLikes;
+
+            renderDashboardSocialList();
+            updateCountersUI();
+            switchTab(defaultTab);
+
+            document.getElementById('dashboard-modal').classList.remove('hidden');
+            document.getElementById('dashboard-modal').classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeDashboard = function() {
+            document.getElementById('dashboard-modal').classList.add('hidden');
+            document.getElementById('dashboard-modal').classList.remove('flex');
+            renderProfile();
+        };
+
+        window.switchTab = function(tabName) {
+            ['profile', 'cards', 'socials', 'antibuff', 'hosting'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.remove('border-purple-500', 'text-white');
+                btn.classList.add('border-transparent', 'text-white/50');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.add('border-purple-500', 'text-white');
+            activeBtn.classList.remove('border-transparent', 'text-white/50');
+        };
+
+        // Lưu toàn bộ thay đổi từ Bảng điều khiển mà không làm mất lượt thật/buff
+        window.saveDashboardSettings = async function() {
+            const btn = document.getElementById('save-cfg-btn');
+            btn.disabled = true;
+            btn.textContent = 'Đang lưu...';
+
+            profile.name = document.getElementById('cfg-name').value.trim() || 'hris';
+            profile.location = document.getElementById('cfg-location').value.trim();
+            profile.bio = document.getElementById('cfg-bio').value;
+            profile.bioFx = document.getElementById('cfg-bio-fx').value;
+            profile.avatar = document.getElementById('cfg-avatar').value.trim() || HAND_DRAWN_DEV_AVATAR;
+            profile.bgUrl = document.getElementById('cfg-bg-url').value.trim();
+            profile.particles = document.getElementById('cfg-particles').value;
+            profile.cursorTrail = document.getElementById('cfg-cursor-trail').value;
+            profile.blur = parseInt(document.getElementById('cfg-blur').value) || 22;
+            profile.opacity = parseInt(document.getElementById('cfg-opacity').value) || 58;
+            profile.glowColor = document.getElementById('cfg-glow-color').value;
+            profile.enterScreen = document.getElementById('cfg-enter-screen').checked;
+            profile.musicUrl = document.getElementById('cfg-music-url').value.trim();
+
+            profile.badges = Array.from(document.querySelectorAll('.badge-chk:checked')).map(c => c.value);
+
+            profile.showCards = document.getElementById('cfg-show-cards').checked;
+            profile.discord.name = document.getElementById('cfg-dc-name').value.trim();
+            profile.discord.status = document.getElementById('cfg-dc-status').value.trim();
+            profile.discord.presence = document.getElementById('cfg-dc-presence').value;
+            profile.discord.avatar = document.getElementById('cfg-dc-avatar').value.trim() || HAND_DRAWN_DEV_AVATAR;
+
+            profile.server.name = document.getElementById('cfg-srv-name').value.trim();
+            profile.server.online = document.getElementById('cfg-srv-online').value.trim();
+            profile.server.members = document.getElementById('cfg-srv-members').value.trim();
+            profile.server.url = document.getElementById('cfg-srv-url').value.trim();
+
+            profile.baseViews = Math.max(0, parseInt(document.getElementById('cfg-base-views').value) || 0);
+            profile.baseLikes = Math.max(0, parseInt(document.getElementById('cfg-base-likes').value) || 0);
+
+            await persistProfile();
+            await persistMetrics();
+            renderProfile();
+
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="save" class="w-3.5 h-3.5"></i> Lưu cấu hình';
+            closeDashboard();
+            showToast('💾 Đã lưu cấu hình & bảo vệ toàn bộ View/Tim bền vững!', 'success');
+        };
+
+        // Đọc file ảnh từ thiết bị thành Data URL
+        window.handleImageUpload = function(event, targetInputId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById(targetInputId).value = e.target.result;
+                showToast('Đã tải ảnh lên thành công!', 'success');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // Xuất dữ liệu sao lưu ra file JSON
+        window.exportBioJson = function() {
+            const payload = JSON.stringify({ profile, metrics }, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${(profile.name || 'droxz-bio').toLowerCase()}-backup.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📦 Đã xuất file sao lưu JSON!', 'success');
+        };
+
+        // Khôi phục dữ liệu từ file JSON (hợp nhất an toàn không làm mất dữ liệu hiện có)
+        window.importBioJson = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.profile) {
+                        profile = mergeProfileSafely(profile, data.profile);
+                        await persistProfile();
+                    }
+                    if (data.metrics) {
+                        metrics = mergeMetricsSafely(metrics, data.metrics);
+                        await persistMetrics();
+                    }
+                    renderProfile();
+                    renderDashboardSocialList();
+                    showToast('✅ Đã khôi phục & hợp nhất dữ liệu từ JSON!', 'success');
+                } catch (_) {
+                    showToast('❌ File JSON không hợp lệ!', 'warning');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        };
+
+        // =====================================================================
+        // 6. THÊM & SỬA MẠNG XÃ HỘI (ADD / EDIT CUSTOM URL SOCIAL)
+        // =====================================================================
+        let editingSocialId = null;
+        let newSocialState = { type: 'preset', icon: 'globe', customImg: '', mode: 'link', enabled: true };
+
+        function syncSocialIconPreview() {
+            const imgEl = document.getElementById('social-icon-preview-img');
+            const wrapEl = document.getElementById('social-icon-preview-wrap');
+            if (newSocialState.type === 'custom' && newSocialState.customImg) {
+                imgEl.src = newSocialState.customImg;
+                imgEl.classList.remove('hidden');
+                wrapEl.classList.add('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                wrapEl.classList.remove('hidden');
+                wrapEl.innerHTML = `
+                    <div class="text-purple-300 mb-1">${getPresetSvg(newSocialState.icon)}</div>
+                    <span class="text-xs font-semibold text-white uppercase">${escapeHtml(newSocialState.icon)}</span>
+                `;
+            }
+        }
+
+        window.openAddSocialModal = function(socialId = null) {
+            const titleEl = document.querySelector('#add-social-modal h3');
+            const submitBtn = document.getElementById('social-submit-btn');
+
+            if (socialId) {
+                const found = (profile.socials || []).find(item => item.id === socialId);
+                if (found) {
+                    editingSocialId = found.id;
+                    newSocialState = {
+                        type: found.type || 'preset',
+                        icon: found.icon || 'globe',
+                        customImg: found.customImg || '',
+                        mode: found.mode || 'link',
+                        enabled: found.enabled !== false
+                    };
+                    document.getElementById('social-label-input').value = found.label || '';
+                    document.getElementById('social-url-input').value = found.value || '';
+                    if (titleEl) titleEl.textContent = 'Edit Social Link';
+                    if (submitBtn) submitBtn.textContent = 'Save Changes';
+                }
+            } else {
+                editingSocialId = null;
+                newSocialState = { type: 'preset', icon: 'globe', customImg: '', mode: 'link', enabled: true };
+                document.getElementById('social-label-input').value = '';
+                document.getElementById('social-url-input').value = '';
+                if (titleEl) titleEl.textContent = 'Add Custom URL Social';
+                if (submitBtn) submitBtn.textContent = 'Add';
+            }
+
+            syncSocialIconPreview();
+            window.setSocialMode(newSocialState.mode);
+            document.getElementById('add-social-modal').classList.remove('hidden');
+            document.getElementById('add-social-modal').classList.add('flex');
+            setTimeout(() => document.getElementById('social-url-input').focus(), 80);
+            lucide.createIcons();
+        };
+
+        window.closeAddSocialModal = function() {
+            editingSocialId = null;
+            document.getElementById('add-social-modal').classList.add('hidden');
+            document.getElementById('add-social-modal').classList.remove('flex');
+        };
+
+        window.setSocialMode = function(mode) {
+            newSocialState.mode = mode;
+            const linkBtn = document.getElementById('mode-link-btn');
+            const textBtn = document.getElementById('mode-text-btn');
+            const input = document.getElementById('social-url-input');
+
+            if (mode === 'link') {
+                linkBtn.classList.add('bg-[#25252b]', 'text-white', 'shadow');
+                linkBtn.classList.remove('text-white/50');
+                textBtn.classList.remove('bg-[#25252b]', 'text-white', 'shadow');
+                textBtn.classList.add('text-white/50');
+                input.placeholder = 'https://discord.gg/droxz';
+            } else {
+                textBtn.classList.add('bg-[#25252b]', 'text-white', 'shadow');
+                textBtn.classList.remove('text-white/50');
+                linkBtn.classList.remove('bg-[#25252b]', 'text-white', 'shadow');
+                linkBtn.classList.add('text-white/50');
+                input.placeholder = 'Nhập văn bản sao chép (vd: username Discord, STK...)';
+            }
+        };
+
+        window.previewSocialIcon = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                newSocialState.type = 'custom';
+                newSocialState.customImg = e.target.result;
+                syncSocialIconPreview();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        };
+
+        window.selectPresetSocial = function(presetName) {
+            newSocialState.type = 'preset';
+            newSocialState.icon = presetName;
+            syncSocialIconPreview();
+        };
+
+        window.confirmAddSocial = async function() {
+            const rawVal = document.getElementById('social-url-input').value.trim();
+            const labelVal = document.getElementById('social-label-input').value.trim();
+            if (!rawVal) {
+                showToast('Vui lòng nhập URL hoặc nội dung Text!', 'warning');
+                return;
+            }
+
+            const normalizedVal = newSocialState.mode === 'link'
+                ? normalizeSafeUrl(rawVal)
+                : rawVal;
+
+            const itemData = {
+                id: editingSocialId || ('soc_' + Date.now()),
+                label: labelVal,
+                type: newSocialState.type,
+                icon: newSocialState.icon,
+                customImg: newSocialState.customImg,
+                mode: newSocialState.mode,
+                value: normalizedVal,
+                enabled: newSocialState.enabled !== false
+            };
+
+            if (editingSocialId) {
+                profile.socials = (profile.socials || []).map(s => s.id === editingSocialId ? itemData : s);
+                showToast('✅ Đã cập nhật liên kết mạng xã hội!', 'success');
+            } else {
+                profile.socials = [...(profile.socials || []), itemData];
+                showToast('✅ Đã thêm liên kết mạng xã hội mới!', 'success');
+            }
+
+            renderDashboardSocialList();
+            renderSocialIcons();
+            closeAddSocialModal();
+            await persistProfile();
+        };
+
+        window.toggleSocialEnabled = async function(id) {
+            profile.socials = (profile.socials || []).map(s =>
+                s.id === id ? { ...s, enabled: s.enabled === false ? true : false } : s
+            );
+            renderDashboardSocialList();
+            renderSocialIcons();
+            await persistProfile();
+        };
+
+        window.moveSocial = async function(index, dir) {
+            const target = index + dir;
+            if (target < 0 || target >= profile.socials.length) return;
+            const arr = [...profile.socials];
+            [arr[index], arr[target]] = [arr[target], arr[index]];
+            profile.socials = arr;
+            renderDashboardSocialList();
+            renderSocialIcons();
+            await persistProfile();
+        };
+
+        window.removeSocial = async function(id) {
+            profile.socials = (profile.socials || []).filter(s => s.id !== id);
+            renderDashboardSocialList();
+            renderSocialIcons();
+            await persistProfile();
+            showToast('Đã xóa liên kết mạng xã hội!', 'success');
+        };
+
+        function renderDashboardSocialList() {
+            const list = document.getElementById('dashboard-social-list');
+            if (!list) return;
+            const items = profile.socials || [];
+            if (items.length === 0) {
+                list.innerHTML = '<div class="text-xs text-white/40 text-center py-6 rounded-xl border border-dashed border-white/10">Chưa có liên kết nào. Bấm "Add Custom URL Social" để thêm!</div>';
+                return;
+            }
+            list.innerHTML = items.map((s, idx) => {
+                const isEnabled = s.enabled !== false;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/10 ${isEnabled ? '' : 'opacity-50'}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white shrink-0">
+                                ${s.type === 'custom' ? `<img src="${escapeHtml(s.customImg)}" class="w-5 h-5 object-contain">` : getPresetSvg(s.icon)}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">${escapeHtml(s.mode)}</span>
+                                    ${s.label ? `<span class="text-xs font-semibold text-white">${escapeHtml(s.label)}</span>` : ''}
+                                    ${!isEnabled ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/50">Đang ẩn</span>` : ''}
+                                </div>
+                                <span class="text-xs text-white/65 truncate block mt-0.5">${escapeHtml(s.value)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="openAddSocialModal('${s.id}')" title="Sửa link / tên / icon" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-medium cursor-pointer flex items-center gap-1">
+                                <i data-lucide="pencil" class="w-3 h-3"></i> Sửa
+                            </button>
+                            <button type="button" onclick="toggleSocialEnabled('${s.id}')" title="${isEnabled ? 'Ẩn icon' : 'Hiện icon'}" class="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 cursor-pointer">
+                                <i data-lucide="${isEnabled ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="moveSocial(${idx}, -1)" title="Lên" class="p-1.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 cursor-pointer">
+                                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="moveSocial(${idx}, 1)" title="Xuống" class="p-1.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 cursor-pointer">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="removeSocial('${s.id}')" title="Xóa" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 7. HIỆU ỨNG HẠT & VỆT CHUỘT TRÊN CANVAS
+        // =====================================================================
+        let fxAnimId = null;
+        let trailPoints = [];
+
+        window.addEventListener('mousemove', (e) => {
+            if (profile.cursorTrail === 'on') {
+                trailPoints.push({ x: e.clientX, y: e.clientY, life: 1 });
+                if (trailPoints.length > 26) trailPoints.shift();
+            }
+        });
+
+        function initCanvasFX(particleMode, enableTrail) {
+            const canvas = document.getElementById('fx-canvas');
+            const ctx = canvas.getContext('2d');
+            cancelAnimationFrame(fxAnimId);
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const count = particleMode === 'none' ? 0 : (particleMode === 'meteor' ? 28 : 55);
+            const particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 0.8,
+                vy: particleMode === 'meteor' ? Math.random() * 6 + 4 : Math.random() * 0.9 + 0.3,
+                vx: particleMode === 'meteor' ? -2.5 : (Math.random() - 0.5) * 0.45,
+                alpha: Math.random() * 0.55 + 0.2
+            }));
+
+            function frame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    if (particleMode === 'meteor') {
+                        ctx.strokeStyle = `rgba(220, 225, 255, ${p.alpha * 0.7})`;
+                        ctx.lineWidth = 1.2;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p.x - p.vx * 5, p.y - p.vy * 5);
+                        ctx.stroke();
+                    } else {
+                        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                });
+
+                if (enableTrail && trailPoints.length > 1) {
+                    for (let i = 1; i < trailPoints.length; i++) {
+                        const pt = trailPoints[i];
+                        const prev = trailPoints[i - 1];
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${pt.life * 0.45})`;
+                        ctx.lineWidth = pt.life * 3;
+                        ctx.lineCap = 'round';
+                        ctx.moveTo(prev.x, prev.y);
+                        ctx.lineTo(pt.x, pt.y);
+                        ctx.stroke();
+                        pt.life *= 0.92;
+                    }
+                    trailPoints = trailPoints.filter(p => p.life > 0.05);
+                }
+
+                fxAnimId = requestAnimationFrame(frame);
+            }
+            frame();
+        }
+
+        // =====================================================================
+        // 8. TIỆN ÍCH HỖ TRỢ
+        // =====================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'warning'
+                ? 'border-amber-500/40 text-amber-200'
+                : 'border-emerald-500/40 text-emerald-200';
+            toast.className = `px-4 py-2.5 rounded-xl bg-[#111119]/95 backdrop-blur-md border ${borderClass} text-xs font-medium shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // Khởi chạy ứng dụng khi DOM tải xong
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initStorageAndSync();
+        });
+    </script>
+</body>
+</html>
